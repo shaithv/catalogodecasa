@@ -1,0 +1,97 @@
+/*  Título en marquesina con movimiento */
+.marquee {
+    width: 80%;
+    margin: 50px auto;
+    overflow: hidden;
+    border: 2px solid #ff0095;
+    padding: 10px;
+}
+
+.titulo-desplazable {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 2.5rem;
+    color: #e74c3c;
+    animation: desplazamiento 10s linear infinite;
+}
+
+@keyframes desplazamiento {
+    0% {
+        transform: translateX(80vw);
+    }
+    100% {
+        transform: translateX(-100vw);
+    }
+}
+
+/*  Estilos generales de la página */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+/*  Catálogo de productos en cuadrícula */
+#catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/*  Tarjeta de producto */
+.producto-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(7, 7, 7, 0.1); /* se corrigió el valor: antes decía 0 20px 8px */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.producto-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.producto-card h2 {
+    font-size: 1.2em;
+    margin: 10px 0;
+}
+
+.producto-card p {
+    color: #666;
+    font-size: 0.9em;
+}
+
+/*  Precio */
+.precio {
+    font-size: 1.5em;
+    color: #007BFF;
+    font-weight: bold;
+    display: block;
+    margin: 10px 0;
+}
+
+/*  Botón de compra */
+.btn-comprar {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-comprar:hover {
+    background-color: #302188;
+}
